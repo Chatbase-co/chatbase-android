@@ -1,6 +1,6 @@
-# Chatbase Android SDK
+# Chatbase Android SDK: Embed an AI Agent in Your Android App
 
-The official Android SDK for [Chatbase](https://www.chatbase.co). Build conversational AI experiences with streaming responses, conversation history, client-side tool execution, and user identity management.
+The official Android SDK for [Chatbase](https://www.chatbase.co). Embed an AI agent in your Android app and build conversational AI experiences with streaming responses, conversation history, client-side tool execution, and user identity management.
 
 > See the [demo app](https://github.com/Chatbase-co/android-demo) for a full working example built with Jetpack Compose.
 
@@ -292,3 +292,29 @@ client.sendMessageStream("Hello").collect { event ->
 - Android API 24+ (Android 7.0)
 - Java 11+
 - Kotlin Coroutines
+
+## Frequently asked questions
+
+### How do I add a Chatbase AI agent to my Android app?
+
+Add `implementation("com.chatbase:chatbase-sdk:0.0.1-alpha03")` to your dependencies, then create a client with `Chatbase.create(context, "your-agent-id")` and call `client.sendMessage("Hello!")`. The response streams back, and the SDK handles the tool-call loop automatically.
+
+### Does the Android SDK support streaming responses?
+
+Yes. `sendMessage` streams the response, and you can react in real time with callbacks such as `onTextDelta`, `onFinish` and `onError`.
+
+### Can the agent call functions in my app?
+
+Yes. Register client-side tools with `client.tool(...)`. They run locally when the agent invokes them, and the SDK sends the result back to the agent and continues streaming, all within a single `sendMessage` call.
+
+### Does it work with Jetpack Compose?
+
+Yes. The SDK provides state holders, `ConversationState` and `ConversationListState`, that manage messages, loading, pagination and errors as `StateFlow`. See the [demo app](https://github.com/Chatbase-co/android-demo) for a full Jetpack Compose example.
+
+### How do I identify my users?
+
+Identify users with a JWT token to scope conversations to a specific user: call `client.identify(token)`, and call `client.logout()` to clear the identity.
+
+### What are the requirements?
+
+Android API 24+ (Android 7.0), Java 11+ and Kotlin Coroutines.
